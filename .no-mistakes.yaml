@@ -1,0 +1,9 @@
+review:
+  path_instructions:
+    - path: "src/**"
+      instructions: |
+        Keep the watcher separate from meeting retrieval. Check that a file change
+        triggers the agent without g2k parsing the watched database or calling the
+        Granola API. The agent retrieves meetings through MCP and must skip any
+        meeting whose granola-id already appears in a note's frontmatter in the
+        output directory. It must never rewrite or duplicate a note for that meeting.
